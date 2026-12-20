@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> ROY CREATOR TOOLS & Creator Toolkit - Free Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 14px;
+    font-family: 'Chakra Petch', 'Rajdhani', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #181d36 0%, #0b0d17 65%);
+    color: #f8fafc;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    padding: 18px 10px 10px;
+  }
+  header h1 {
+    margin: 0;
+    font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    background: linear-gradient(90deg, #ffea00, #ff9900, #ffea00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 22px rgba(255, 204, 0, 0.18);
+  }
+  header p {
+    margin: 8px 0 0;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+  .ad-box {
+    background: rgba(23, 27, 46, 0.9);
+    border: 1px dashed #475569;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 14px 0;
+    text-align: center;
+    color: #94a3b8;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    min-height: 60px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 115px;
+    padding: 13px 10px;
+    border: 1.5px solid #2e3758;
+    border-radius: 12px;
+    background: #14182b;
+    color: #e2e8f0;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .tab-btn:hover { transform: translateY(-1px); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #ffd60a, #ff9f1c);
+    color: #0b0d17;
+    border-color: #ffd60a;
+    box-shadow: 0 4px 18px rgba(255, 204, 0, 0.28);
+  }
+  .panel {
+    display: none;
+    background: rgba(22, 26, 46, 0.95);
+    border: 1.5px solid #2a3356;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .panel.active { display: block; }
+  h2 {
+    margin: 0 0 12px;
+    font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffd60a;
+    letter-spacing: 0.6px;
+  }
+  label {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin: 12px 0 5px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #334155;
+    background: #0b0e1c;
+    color: #ffffff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  input[type="range"] {
+    padding: 0;
+    accent-color: #ffd60a;
+    background: transparent;
+    border: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #ffd60a;
+  }
+  textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+  .row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .row > div {
+    flex: 1;
+    min-width: 150px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .btn-row .action-btn {
+    flex: 1;
+    margin-top: 0;
+    min-width: 130px;
+  }
+  .action-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffd60a, #ff9900);
+    color: #0b0d17;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 195, 0, 0.25);
+  }
+  .stop-btn {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.25);
+  }
+  .dl-btn {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #06131f;
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
+  }
+  .copy-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #052e16;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (min-width: 560px) {
+    .preset-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .preset-btn {
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1.5px solid #2e3758;
+    background: #101426;
+    color: #e2e8f0;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .preset-btn span {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .preset-btn.active {
+    background: linear-gradient(135deg, #ffd60a, #ff9f1c);
+    color: #0b0d17;
+    border-color: #ffd60a;
+    box-shadow: 0 4px 14px rgba(255, 204, 0, 0.25);
+  }
+  .preset-btn.active span { color: #1e293b; }
+  .result-box {
+    margin-top: 16px;
+    background: #0b0e1c;
+    border: 1.5px solid #2a3356;
+    border-radius: 12px;
+    padding: 14px;
+    display: none;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stat {
+    background: #161a2e;
+    border: 1px solid #2a3356;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .stat span {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .stat strong {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffd60a;
+  }
+  .style-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #15192d;
+    border: 1px solid #273052;
+    padding: 11px 12px;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .mini-copy {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ffd60a, #ff9f1c);
+    color: #0b0d17;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tip {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    line-height: 1.55;
+  }
+  .status-line {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .audio-preview {
+    margin-top: 12px;
+    display: none;
+  }
+  .audio-preview audio {
+    width: 100%;
+    border-radius: 10px;
+  }
+  footer {
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    padding: 16px 0 22px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #22c55e;
+    color: #052e16;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>⚡ ALL-IN-ONE CREATOR & GAMING HUB</h1>
+    <p>ZERO-LAG SENSITIVITY • VIRAL CRICKET HOOKS • INSTANT WA CHAT • 20+ PRO TAGS • REELS TTS</p>
+  </header>
+
+  <!-- ADSTERRA TOP BANNER SLOT -->
+  <div class="ad-box" id="ad-top">
+    <!-- Yahan Adsterra ka Top Banner (e.g. 320x50 ya Native Banner) script paste karo -->
+    TOP BANNER AD SLOT (ADSTERRA)
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('ff', this)">🎮 FF SENSITIVITY</button>
+    <button class="tab-btn" onclick="openTab('cricket', this)">🏏 CRICKET HOOKS</button>
+    <button class="tab-btn" onclick="openTab('wa', this)">💬 WA DIRECT</button>
+    <button class="tab-btn" onclick="openTab('name', this)">✨ 20+ PRO NAMES</button>
+    <button class="tab-btn" onclick="openTab('tts', this)">🔊 REELS VOICE</button>
+  </div>
+
+  <!-- 1. FREE FIRE SENSITIVITY -->
+  <section id="ff" class="panel active">
+    <h2>🎮 HEADSHOT SENSITIVITY & HUD LAB</h2>
+    <div class="row">
+      <div>
+        <label for="ffRam">Device RAM Tier</label>
+        <select id="ffRam">
+          <option value="2">2 GB / 3 GB (Lite Beast)</option>
+          <option value="4" selected>4 GB (Balanced Pro)</option>
+          <option value="6">6 GB (Smooth Aim)</option>
+          <option value="8">8 GB+ (Flagship Max)</option>
+        </select>
+      </div>
+      <div>
+        <label for="ffStyle">Combat Mode</label>
+        <select id="ffStyle">
+          <option value="onetap">One-Tap Sniper/Shotgun</option>
+          <option value="rush">Close-Range Rush</option>
+          <option value="balanced">BR Rank Control</option>
+        </select>
+      </div>
+    </div>
+    <label for="ffFinger">Finger Setup</label>
+    <select id="ffFinger">
+      <option value="2">2-Finger Thumb</option>
+      <option value="3">3-Finger Fast Gloo</option>
+      <option value="4">4-Finger Claw God</option>
+    </select>
+    <button class="action-btn" onclick="generateFF()">⚡ UNLOCK SENSITIVITY</button>
+
+    <div class="result-box" id="ffResult">
+      <div class="grid" id="ffGrid"></div>
+      <div class="tip" id="ffTip"></div>
+      <button class="copy-btn" onclick="copyText(lastFFText)">📋 COPY PRESET</button>
+    </div>
+  </section>
+
+  <!-- 2. CRICKET EDIT CAPTIONS -->
+  <section id="cricket" class="panel">
+    <h2>🏏 REELS & SHORTS CAPTION ENGINE</h2>
+    <div class="row">
+      <div>
+        <label for="crPlayer">Icon / Player</label>
+        <select id="crPlayer">
+          <option value="Virat Kohli">Virat Kohli</option>
+          <option value="MS Dhoni">MS Dhoni</option>
+          <option value="Rohit Sharma">Rohit Sharma</option>
+          <option value="Jasprit Bumrah">Jasprit Bumrah</option>
+          <option value="Hardik Pandya">Hardik Pandya</option>
+          <option value="Shubman Gill">Shubman Gill</option>
+        </select>
+      </div>
+      <div>
+        <label for="crMood">Edit Vibe</label>
+        <select id="crMood">
+          <option value="mass">Mass Entry / Aura</option>
+          <option value="emotional">Legacy / Tribute</option>
+          <option value="revenge">Comeback / Revenge</option>
+          <option value="clutch">Final-Over Clutch</option>
+        </select>
+      </div>
+    </div>
+    <button class="action-btn" onclick="generateCricket()">🔥 DROP VIRAL HOOKS</button>
+
+    <div class="result-box" id="crResult">
+      <label>Ready Caption + Tags</label>
+      <textarea id="crOutput" readonly></textarea>
+      <button class="copy-btn" onclick="copyText(document.getElementById('crOutput').value)">📋 COPY CAPTION</button>
+    </div>
+  </section>
+
+  <!-- 3. WHATSAPP DIRECT CHAT -->
+  <section id="wa" class="panel">
+    <h2>💬 INSTANT WHATSAPP LAUNCHER</h2>
+    <div class="row">
+      <div>
+        <label for="waCode">Country Code</label>
+        <input id="waCode" type="text" value="91" placeholder="91">
+      </div>
+      <div>
+        <label for="waNum">Target Number</label>
+        <input id="waNum" type="tel" placeholder="9876543210">
+      </div>
+    </div>
+    <label for="waMsg">Quick Starter Line (Optional)</label>
+    <textarea id="waMsg" placeholder="Yo! Checking in from Creator Hub..."></textarea>
+    <button class="action-btn" onclick="openWhatsApp()">🚀 LAUNCH CHAT</button>
+  </section>
+
+  <!-- 4. STYLISH NAME GENERATOR -->
+  <section id="name" class="panel">
+    <h2>✨ GAMERTAG & BIO FORGE (20+ STYLES)</h2>
+    <label for="nameInput">Base Nickname</label>
+    <input id="nameInput" type="text" placeholder="Example: Roy Editz">
+    <button class="action-btn" onclick="generateNames()">✨ FORGE 20+ TAGS</button>
+    <div class="result-box" id="nameResult"></div>
+  </section>
+
+  <!-- 5. TEXT TO SPEECH -->
+  <section id="tts" class="panel">
+    <h2>🔊 REELS & SHORTS VOICE STUDIO</h2>
+    <label for="ttsText">Apna Script Likho (Any Language)</label>
+    <textarea id="ttsText" placeholder="Yahan apni Reels/Shorts script ya dialogue likho aur preset chun kar Speak dabao..."></textarea>
+
+    <label>7 Viral Reels & Shorts Voice Presets</label>
+    <div class="preset-grid" id="presetGrid">
+      <button type="button" class="preset-btn active" onclick="applyVoicePreset(1.1, 0.72, 'Deep Mass / Attitude', 'male', this)">🔥 Deep Mass<span>Attitude & Entry</span></button>
+      <button type="button" class="preset-btn" onclick="applyVoicePreset(1.32, 1.05, 'Hype Cricket', 'male', this)">🏏 Hype Cricket<span>Fast Commentary</span></button>
+      <button type="button" class="preset-btn" onclick="applyVoicePreset(0.92, 0.6, 'Trailer Boss', 'male', this)">🎬 Trailer Boss<span>Epic Heavy Base</span></button>
+      <button type="button" class="preset-btn" onclick="applyVoicePreset(1.25, 1.38, 'Gaming Fun', 'female', this)">🎮 Gaming Fun<span>Energetic Meme</span></button>
+      <button type="button" class="preset-btn" onclick="applyVoicePreset(0.86, 0.88, 'Story / Emotional', 'female', this)">💔 Storyteller<span>Sad & Tribute</span></button>
+      <button type="button" class="preset-btn" onclick="applyVoicePreset(0.8, 0.55, 'Horror / Suspense', 'male', this)">👻 Dark Suspense<span>Slow Mystery</span></button>
+      <button type="button" class="preset-btn" onclick="applyVoicePreset(1.05, 1.0, 'Clean Narrator', 'female', this)">🎙️ Clean Shorts<span>Facts & News</span></button>
+      <button type="button" class="preset-btn" onclick="applyVoicePreset(0.98, 0.94, 'Real Human Male', 'male', this)">🧑 Real Human Male<span>Natural Podcast</span></button>
+      <button type="button" class="preset-btn" onclick="applyVoicePreset(1.0, 1.18, 'Real Human Female', 'female', this)">👩 Real Human Female<span>Natural Reels</span></button>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="ttsVoice">Device Voice Engine (Optional)</label>
+        <select id="ttsVoice">
+          <option value="">Auto Best Voice</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="ttsRate">Speed: <span id="rateVal">1.10x</span></label>
+        <input id="ttsRate" type="range" min="0.5" max="2" step="0.05" value="1.1" oninput="document.getElementById('rateVal').innerText = parseFloat(this.value).toFixed(2) + 'x'">
+      </div>
+      <div>
+        <label for="ttsPitch">Pitch: <span id="pitchVal">0.72</span></label>
+        <input id="ttsPitch" type="range" min="0.5" max="2" step="0.05" value="0.72" oninput="document.getElementById('pitchVal').innerText = parseFloat(this.value).toFixed(2)">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="ttsLang">Download Voice Language (MP3)</label>
+        <select id="ttsLang">
+          <option value="hi" selected>Hindi (hi)</option>
+          <option value="en-IN">English India (en-IN)</option>
+          <option value="en">English Global (en)</option>
+          <option value="mr">Marathi (mr)</option>
+          <option value="gu">Gujarati (gu)</option>
+          <option value="ta">Tamil (ta)</option>
+          <option value="te">Telugu (te)</option>
+          <option value="bn">Bengali (bn)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="action-btn" onclick="speakText()">🔊 SPEAK NOW</button>
+      <button type="button" class="action-btn stop-btn" onclick="stopSpeech()">⏹ STOP</button>
+      <button type="button" class="action-btn dl-btn" id="dlMp3Btn" onclick="downloadVoiceMP3()">⬇ DOWNLOAD MP3</button>
+    </div>
+
+    <div class="audio-preview" id="audioPreviewBox">
+      <label>Audio Preview (Video Editor mein import karo)</label>
+      <audio id="recordedAudio" controls></audio>
+      <a id="downloadLink" class="copy-btn" style="display:block;text-align:center;text-decoration:none;" download="reels-voice.mp3">💾 SAVE AUDIO FILE</a>
+    </div>
+
+    <div class="status-line" id="ttsStatus">Tip: Download MP3 mobile & Netlify dono par seedha kaam karta hai (200 chars se lambi script chunks mein merge hogi).</div>
+  </section>
+
+  <!-- ADSTERRA BOTTOM BANNER SLOT -->
+  <div class="ad-box" id="ad-bottom">
+    <!-- Yahan Adsterra ka Bottom Banner ya Native Banner script paste karo -->
+    BOTTOM BANNER AD SLOT (ADSTERRA)
+  </div>
+
+  <footer>
+    CRAFTED FOR EDITORS & GAMERS • SINGLE-FILE SPEED
+  </footer>
+</div>
+
+<div class="toast" id="toast">COPIED! ✅</div>
+
+<!-- ADSTERRA SOCIAL BAR / POPUNDER SCRIPT (optional) yahan </body> se pehle paste karein -->
+
+<script>
+let lastFFText = '';
+let voices = [];
+let activePresetName = 'Deep Mass / Attitude';
+let activeGenderPref = 'male';
+let isRecordingVoice = false;
+let activeRecorder = null;
+let recordedChunks = [];
+let recordedObjectUrl = null;
+
+function openTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg || 'COPIED! ✅';
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 1600);
+}
+
+function copyText(text) {
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('COPIED! ✅');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('COPIED! ✅');
+  });
+}
+
+function generateFF() {
+  const ram = parseInt(document.getElementById('ffRam').value, 10);
+  const style = document.getElementById('ffStyle').value;
+  const finger = document.getElementById('ffFinger').value;
+
+  const base = ram === 2 ? 98 : ram === 4 ? 95 : ram === 6 ? 90 : 85;
+  const boost = style === 'onetap' ? 5 : style === 'rush' ? 2 : -2;
+  const clamp = v => Math.max(50, Math.min(100, v));
+
+  const sens = {
+    'General': clamp(base + boost),
+    'Red Dot': clamp(base - 4 + boost),
+    '2x Scope': clamp(base - 10 + boost),
+    '4x Scope': clamp(base - 16),
+    'Sniper Scope': clamp(50 + (ram * 2)),
+    'Free Look': clamp(65 + (ram * 2))
+  };
+
+  const fireBtn = style === 'onetap' ? '45% – 52%' : style === 'rush' ? '55% – 62%' : '50% – 56%';
+  const hudTip = finger === '2'
+    ? '2-Finger: Keep crouch & gloo wall close to your thumb; jump on the right.'
+    : finger === '3'
+      ? '3-Finger: Bind fire or jump to your left index finger for faster peeks.'
+      : '4-Finger Claw: Top-left fire + gloo, top-right scope + jump for snappy drags.';
+
+  document.getElementById('ffGrid').innerHTML = Object.entries(sens)
+    .map(([k, v]) => `<div class="stat"><span>${k}</span><strong>${v}</strong></div>`)
+    .join('');
+
+  document.getElementById('ffTip').innerHTML =
+    `<strong>Fire Button:</strong> ${fireBtn}<br><strong>HUD Note:</strong> ${hudTip}`;
+
+  lastFFText = `FF Sensitivity (${ram}GB | ${style.toUpperCase()} | ${finger}-Finger):\n` +
+    Object.entries(sens).map(([k, v]) => `${k}: ${v}`).join('\n') +
+    `\nFire Button: ${fireBtn}\nHUD Note: ${hudTip}`;
+
+  document.getElementById('ffResult').style.display = 'block';
+}
+
+function generateCricket() {
+  const player = document.getElementById('crPlayer').value;
+  const mood = document.getElementById('crMood').value;
+  const tagName = player.replace(/\s+/g, '');
+
+  const templates = {
+    mass: [
+      `Stadium goes mute the second ${player} steps onto the turf. Pure aura.`,
+      `Frame after frame, ${player} owns the spotlight.`
+    ],
+    emotional: [
+      `Scoreboards fade, ${player} stays etched in memory.`,
+      `Some innings outlive the match. Respect, ${player}.`
+    ],
+    revenge: [
+      `Noise outside, silence from ${player}—until the ball hits middle.`,
+      `Doubt fueled the fire; ${player} wrote the reply.`
+    ],
+    clutch: [
+      `Heart rates spike, ${player} turns ice into runs.`,
+      `When the chase gets heavy, ${player} answers.`
+    ]
+  };
+
+  const hooks = templates[mood];
+  const caption = hooks[Math.floor(Math.random() * hooks.length)];
+  const hashtags = `#${tagName} #CricketEdits #CricketReels #IndianCricket #CricketShorts #ViralEdit #CricketStatus #FYP`;
+
+  document.getElementById('crOutput').value = `${caption}\n\n${hashtags}`;
+  document.getElementById('crResult').style.display = 'block';
+}
+
+function openWhatsApp() {
+  const code = document.getElementById('waCode').value.replace(/\D/g, '') || '91';
+  const num = document.getElementById('waNum').value.replace(/\D/g, '');
+  const msg = encodeURIComponent(document.getElementById('waMsg').value.trim());
+
+  if (num.length < 7) {
+    alert('Enter a valid mobile number first.');
+    return;
+  }
+  const url = `https://wa.me/${code}${num}${msg ? '?text=' + msg : ''}`;
+  window.open(url, '_blank');
+}
+
+function toFancy(text, map) {
+  return text.split('').map(ch => map[ch] || ch).join('');
+}
+
+function generateNames() {
+  const raw = document.getElementById('nameInput').value.trim();
+  if (!raw) {
+    alert('Type a nickname first.');
+    return;
+  }
+
+  const boldMap = {
+    a:'𝗮',b:'𝗯',c:'𝗰',d:'𝗱',e:'𝗲',f:'𝗳',g:'𝗴',h:'𝗵',i:'𝗶',j:'𝗷',k:'𝗸',l:'𝗹',m:'𝗺',
+    n:'𝗻',o:'𝗼',p:'𝗽',q:'𝗾',r:'𝗿',s:'𝘀',t:'𝘁',u:'𝘂',v:'𝘃',w:'𝘄',x:'𝘅',y:'𝘆',z:'𝘇',
+    A:'𝗔',B:'𝗕',C:'𝗖',D:'𝗗',E:'𝗘',F:'𝗙',G:'𝗚',H:'𝗛',I:'𝗜',J:'𝗝',K:'𝗞',L:'𝗟',M:'𝗠',
+    N:'𝗡',O:'𝗢',P:'𝗣',Q:'𝗤',R:'𝗥',S:'𝗦',T:'𝗧',U:'𝗨',V:'𝗩',W:'𝗪',X:'𝗫',Y:'𝗬',Z:'𝗭'
+  };
+  const serifBoldMap = {
+    a:'𝐚',b:'𝐛',c:'𝐜',d:'𝐝',e:'𝐞',f:'𝐟',g:'𝐠',h:'𝐡',i:'𝐢',j:'𝐣',k:'𝐤',l:'𝐥',m:'𝐦',
+    n:'𝐧',o:'𝐨',p:'𝐩',q:'𝐪',r:'𝐫',s:'𝐬',t:'𝐭',u:'𝐮',v:'𝐯',w:'𝐰',x:'𝐱',y:'𝐲',z:'𝐳',
+    A:'𝐀',B:'𝐁',C:'𝐂',D:'𝐃',E:'𝐄',F:'𝐅',G:'𝐆',H:'𝐇',I:'𝐈',J:'𝐉',K:'𝐊',L:'𝐋',M:'𝐌',
+    N:'𝐍',O:'𝐎',P:'𝐏',Q:'𝐐',R:'𝐑',S:'𝐒',T:'𝐓',U:'𝐔',V:'𝐕',W:'𝐖',X:'𝐗',Y:'𝐘',Z:'𝐙'
+  };
+  const scriptMap = {
+    a:'𝓪',b:'𝓫',c:'𝓬',d:'𝓭',e:'𝓮',f:'𝓯',g:'𝓰',h:'𝓱',i:'𝓲',j:'𝓳',k:'𝓴',l:'𝓵',m:'𝓶',
+    n:'𝓷',o:'𝓸',p:'𝓹',q:'𝓺',r:'𝓻',s:'𝓼',t:'𝓽',u:'𝓾',v:'𝓿',w:'𝔀',x:'𝔁',y:'𝔂',z:'𝔃',
+    A:'𝓐',B:'𝓑',C:'𝓒',D:'𝓓',E:'𝓔',F:'𝓕',G:'𝓖',H:'𝓗',I:'𝓘',J:'𝓙',K:'𝓚',L:'𝓛',M:'𝓜',
+    N:'𝓝',O:'𝓞',P:'𝓟',Q:'𝓠',R:'𝓡',S:'𝓢',T:'𝓣',U:'𝓤',V:'𝓥',W:'𝓦',X:'𝓧',Y:'𝓨',Z:'𝓩'
+  };
+  const frakturMap = {
+    a:'𝖆',b:'𝖇',c:'𝖈',d:'𝖉',e:'𝖊',f:'𝖋',g:'𝖌',h:'𝖍',i:'𝖎',j:'𝖏',k:'𝖐',l:'𝖑',m:'𝖒',
+    n:'𝖓',o:'𝖔',p:'𝖕',q:'𝖖',r:'𝖗',s:'𝖘',t:'𝖙',u:'𝖚',v:'𝖛',w:'𝖜',x:'𝖝',y:'𝖞',z:'𝖟',
+    A:'𝕬',B:'𝕭',C:'𝕮',D:'𝕯',E:'𝕰',F:'𝕱',G:'𝕲',H:'𝕳',I:'𝕴',J:'𝕵',K:'𝕶',L:'𝕷',M:'𝕸',
+    N:'𝕹',O:'𝕺',P:'𝕻',Q:'𝕼',R:'𝕽',S:'𝕾',T:'𝕿',U:'𝖀',V:'𝖁',W:'𝖂',X:'𝖃',Y:'𝖄',Z:'𝖅'
+  };
+  const smallMap = {
+    a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',
+    n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'
+  };
+  const bubbleMap = {
+    a:'ⓐ',b:'ⓑ',c:'ⓒ',d:'ⓓ',e:'ⓔ',f:'ⓕ',g:'ⓖ',h:'ⓗ',i:'ⓘ',j:'ⓙ',k:'ⓚ',l:'ⓛ',m:'ⓜ',
+    n:'ⓝ',o:'ⓞ',p:'ⓟ',q:'ⓠ',r:'ⓡ',s:'ⓢ',t:'ⓣ',u:'ⓤ',v:'ⓥ',w:'ⓦ',x:'ⓧ',y:'ⓨ',z:'ⓩ',
+    A:'Ⓐ',B:'Ⓑ',C:'Ⓒ',D:'Ⓓ',E:'Ⓔ',F:'Ⓕ',G:'Ⓖ',H:'Ⓗ',I:'Ⓘ',J:'Ⓙ',K:'Ⓚ',L:'Ⓛ',M:'Ⓜ',
+    N:'Ⓝ',O:'Ⓞ',P:'Ⓟ',Q:'Ⓠ',R:'Ⓡ',S:'Ⓢ',T:'Ⓣ',U:'Ⓤ',V:'Ⓥ',W:'Ⓦ',X:'Ⓧ',Y:'Ⓨ',Z:'Ⓩ'
+  };
+  const boxMap = {
+    a:'🅰',b:'🅱',c:'🅲',d:'🅳',e:'🅴',f:'🅵',g:'🅶',h:'🅷',i:'🅸',j:'🅹',k:'🅺',l:'🅻',m:'🅼',
+    n:'🅽',o:'🅾',p:'🅿',q:'🆀',r:'🆁',s:'🆂',t:'🆃',u:'🆄',v:'🆅',w:'🆆',x:'🆇',y:'🆈',z:'🆉',
+    A:'🅰',B:'🅱',C:'🅲',D:'🅳',E:'🅴',F:'🅵',G:'🅶',H:'🅷',I:'🅸',J:'🅹',K:'🅺',L:'🅻',M:'🅼',
+    N:'🅽',O:'🅾',P:'🅿',Q:'🆀',R:'🆁',S:'🆂',T:'🆃',U:'🆄',V:'🆅',W:'🆆',X:'🆇',Y:'🆈',Z:'🆉'
+  };
+
+  const styles = [
+    `★彡 ${raw} 彡★`,
+    `꧁༺ ${toFancy(raw, boldMap)} ༻꧂`,
+    `『${toFancy(raw.toLowerCase(), smallMap)}』`,
+    `⚡ ${raw.toUpperCase()} ⚡`,
+    `乂 ${toFancy(raw, boldMap)} 乂`,
+    `亗 ${toFancy(raw, serifBoldMap)} 亗`,
+    `♛ ${toFancy(raw, frakturMap)} ♛`,
+    `༺LeGenD༻ ${toFancy(raw, boldMap)}`,
+    `×͜× ${toFancy(raw, boldMap)} ×͜×`,
+    `✿ ${toFancy(raw, scriptMap)} ✿`,
+    `꧁༒☬ ${toFancy(raw, serifBoldMap)} ☬༒꧂`,
+    `⚡【${toFancy(raw.toLowerCase(), smallMap)}】⚡`,
+    `▄︻デ${raw.toUpperCase()}══━一`,
+    `☠︎ ${toFancy(raw, frakturMap)} ☠︎`,
+    `•°¤*(¯\`★´¯)*¤° ${raw} °¤*(¯\`★´¯)*¤°•`,
+    `${toFancy(raw, bubbleMap)}`,
+    `${toFancy(raw, boxMap)}`,
+    `★᭄ ${toFancy(raw, scriptMap)} ࿐★`,
+    `꧁☆ ${raw.toUpperCase()} ☆꧂`,
+    `〆 ${toFancy(raw, boldMap)} 乡`
+  ];
+
+  const box = document.getElementById('nameResult');
+  box.innerHTML = styles.map(s => {
+    const safe = s.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return `<div class="style-item"><span>${s}</span><button class="mini-copy" onclick="copyText('${safe}')">COPY</button></div>`;
+  }).join('');
+  box.style.display = 'block';
+}
+
+/* REELS & SHORTS TEXT TO SPEECH ENGINE */
+function pickVoiceByGender(gender) {
+  if (!voices.length) return null;
+  const femaleHints = ['female', 'zira', 'samantha', 'priya', 'neerja', 'aditi', 'lekha', 'heera', 'swara', 'google हिन्दी', 'aria', 'jenny', 'ava', 'victoria'];
+  const maleHints = ['male', 'david', 'mark', 'ravi', 'prabhat', 'madhur', 'guy', 'ryan', 'daniel', 'alex'];
+  const hints = gender === 'female' ? femaleHints : maleHints;
+
+  const langMatched = voices.filter(v => {
+    const l = v.lang.toLowerCase();
+    return l.startsWith('hi') || l.includes('in') || l.startsWith('en');
+  });
+  const pool = langMatched.length ? langMatched : voices;
+
+  const exact = pool.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+  if (exact) return exact;
+
+  const hi = voices.find(v => v.lang.toLowerCase().startsWith('hi'));
+  if (hi) return hi;
+  return voices[0];
+}
+
+function applyVoicePreset(rate, pitch, name, gender, btn) {
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('ttsRate').value = rate;
+  document.getElementById('ttsPitch').value = pitch;
+  document.getElementById('rateVal').innerText = parseFloat(rate).toFixed(2) + 'x';
+  document.getElementById('pitchVal').innerText = parseFloat(pitch).toFixed(2);
+  activePresetName = name;
+  activeGenderPref = gender || 'auto';
+
+  const matched = pickVoiceByGender(activeGenderPref);
+  const select = document.getElementById('ttsVoice');
+  if (matched) {
+    const idx = voices.indexOf(matched);
+    if (idx !== -1) select.value = String(idx);
+  }
+  document.getElementById('ttsStatus').innerText = `Selected: ${name} (${activeGenderPref.toUpperCase()} • Speed ${rate}x, Pitch ${pitch})`;
+}
+
+function loadVoices() {
+  const select = document.getElementById('ttsVoice');
+  if (!('speechSynthesis' in window)) {
+    select.innerHTML = '<option value="">Not supported on this browser</option>';
+    document.getElementById('ttsStatus').innerText = 'Is browser mein Text to Speech support nahi hai.';
+    return;
+  }
+  const fetched = window.speechSynthesis.getVoices();
+  if (!fetched || !fetched.length) {
+    if (!voices.length) {
+      select.innerHTML = '<option value="">Auto Best Voice</option>';
+    }
+    return;
+  }
+  voices = fetched;
+  const prevValue = select.value;
+  select.innerHTML = '<option value="">Auto Best Voice</option>' + voices.map((v, i) =>
+    `<option value="${i}">${v.name} (${v.lang})</option>`
+  ).join('');
+
+  if (prevValue !== '' && voices[prevValue]) {
+    select.value = prevValue;
+  } else {
+    const hiIndex = voices.findIndex(v => v.lang.toLowerCase().startsWith('hi'));
+    const inIndex = voices.findIndex(v => v.lang.toLowerCase().includes('in'));
+    if (hiIndex !== -1) select.value = String(hiIndex);
+    else if (inIndex !== -1) select.value = String(inIndex);
+  }
+}
+
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  setTimeout(loadVoices, 300);
+  setTimeout(loadVoices, 1000);
+}
+
+function createUtterance(text) {
+  const utter = new SpeechSynthesisUtterance(text);
+  const voiceIdx = document.getElementById('ttsVoice').value;
+  if (voiceIdx !== '' && voices[voiceIdx]) {
+    utter.voice = voices[voiceIdx];
+    utter.lang = voices[voiceIdx].lang;
+  } else {
+    const chosen = pickVoiceByGender(activeGenderPref);
+    if (chosen) {
+      utter.voice = chosen;
+      utter.lang = chosen.lang;
+    }
+  }
+  utter.rate = parseFloat(document.getElementById('ttsRate').value) || 1;
+  utter.pitch = parseFloat(document.getElementById('ttsPitch').value) || 1;
+  return utter;
+}
+
+function speakText() {
+  if (!('speechSynthesis' in window)) {
+    alert('Aapke browser mein Text to Speech supported nahi hai.');
+    return;
+  }
+  const text = document.getElementById('ttsText').value.trim();
+  if (!text) {
+    alert('Pehle apni script likho!');
+    return;
+  }
+  loadVoices();
+  window.speechSynthesis.cancel();
+  if (window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+  }
+
+  const utter = createUtterance(text);
+  utter.onstart = () => {
+    document.getElementById('ttsStatus').innerText = `Speaking [${activePresetName}]... 🔊`;
+  };
+  utter.onend = () => {
+    document.getElementById('ttsStatus').innerText = 'Done! Dusra style try karo ya Record & Download dabao.';
+  };
+  utter.onerror = (e) => {
+    document.getElementById('ttsStatus').innerText = `Voice error (${e.error || 'retry'}). Auto Best Voice ya dusra voice try karo.`;
+  };
+
+  setTimeout(() => {
+    window.speechSynthesis.speak(utter);
+  }, 60);
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  if (activeRecorder && activeRecorder.state !== 'inactive') {
+    activeRecorder.stop();
+  }
+  isRecordingVoice = false;
+  document.getElementById('dlMp3Btn').innerText = '⬇ DOWNLOAD MP3';
+  document.getElementById('ttsStatus').innerText = 'Stopped ⏹';
+}
+
+function splitTextChunks(text, maxLen = 180) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const chunks = [];
+  let current = '';
+  for (const w of words) {
+    if ((current + ' ' + w).trim().length <= maxLen) {
+      current = (current + ' ' + w).trim();
+    } else {
+      if (current) chunks.push(current);
+      current = w.slice(0, maxLen);
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+async function fetchTTSChunkBlob(chunk, lang) {
+  const endpoints = [
+    `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(chunk)}`,
+    `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${encodeURIComponent(lang)}&q=${encodeURIComponent(chunk)}`
+  ];
+  for (const url of endpoints) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const blob = await res.blob();
+        if (blob && blob.size > 200) return blob;
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
+async function downloadVoiceMP3() {
+  const text = document.getElementById('ttsText').value.trim();
+  if (!text) {
+    alert('Pehle apni script likho!');
+    return;
+  }
+  const lang = document.getElementById('ttsLang').value || 'hi';
+  const btn = document.getElementById('dlMp3Btn');
+  const status = document.getElementById('ttsStatus');
+  const chunks = splitTextChunks(text, 180);
+
+  btn.disabled = true;
+  btn.innerText = '⏳ GENERATING...';
+  status.innerText = `Generating MP3 (${chunks.length} part${chunks.length > 1 ? 's' : ''})...`;
+
+  try {
+    const blobs = [];
+    for (let i = 0; i < chunks.length; i++) {
+      status.innerText = `Fetching voice part ${i + 1}/${chunks.length}...`;
+      const b = await fetchTTSChunkBlob(chunks[i], lang);
+      if (!b) throw new Error('Network/CORS block');
+      blobs.push(b);
+    }
+
+    const mergedBlob = new Blob(blobs, { type: 'audio/mpeg' });
+    if (recordedObjectUrl) URL.revokeObjectURL(recordedObjectUrl);
+    recordedObjectUrl = URL.createObjectURL(mergedBlob);
+
+    const safePreset = (activePresetName || 'voice').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const filename = `reels-${safePreset}-${lang}.mp3`;
+
+    const audioEl = document.getElementById('recordedAudio');
+    const dlLink = document.getElementById('downloadLink');
+    audioEl.src = recordedObjectUrl;
+    dlLink.href = recordedObjectUrl;
+    dlLink.download = filename;
+    document.getElementById('audioPreviewBox').style.display = 'block';
+
+    // Auto-trigger download
+    const a = document.createElement('a');
+    a.href = recordedObjectUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    status.innerText = `MP3 ready & downloaded (${filename})! Preview bhi sun sakte ho.`;
+    showToast('MP3 DOWNLOADED! ✅');
+  } catch (err) {
+    status.innerText = 'Direct MP3 download is network/browser par block hua (CORS/Adblock). Speak Now + Screen/Audio Recorder use karo ya Netlify/VPN try karo.';
+    alert('Direct MP3 download block ho gaya. Preview/Download fail hua — ad-blocker off karke ya Speak Now + recorder use karo.');
+  } finally {
+    btn.disabled = false;
+    btn.innerText = '⬇ DOWNLOAD MP3';
+  }
+}
+</script>
+</body>
+</html>
